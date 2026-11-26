@@ -1,0 +1,5 @@
+# Ditambahkan ke /etc/network/interfaces di 17 router (cara Modul 1 bagian 2.7.4 & Modul 5 Firewall bagian 12.2)
+# Saat node menyala, baris "up" menjalankan script router sehingga IP, rute, NAT, dan DNAT pulih sendiri.
+auto eth0
+iface eth0 inet manual
+    up sh /root/<router>.sh >/dev/null 2>&1 || true
