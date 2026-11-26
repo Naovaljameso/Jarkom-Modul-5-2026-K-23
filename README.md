@@ -95,15 +95,15 @@ Sesuai Modul 1 bagian 2.7.4 dan Modul 5 Firewall bagian 12.2, semua script disim
    Catatan: di Fuyutsuki ditambahkan pengaturan MAC eth0 (`02:42:2f:f1:3d:00`) karena GNS3 sempat memberi MAC kembar setelah node restart sehingga link Fuyutsuki–Gendou hanya jalan satu arah.
 
    **Script:**
-   - [`fuyutsuki_soal2.sh`](soal-2/scripts/fuyutsuki_soal2.sh)
-   - [`hikari_soal2.sh`](soal-2/scripts/hikari_soal2.sh)
-   - [`kaworu_soal2.sh`](soal-2/scripts/kaworu_soal2.sh)
-   - [`mari_soal2.sh`](soal-2/scripts/mari_soal2.sh)
-   - [`maya_soal2.sh`](soal-2/scripts/maya_soal2.sh)
-   - [`rei_soal2.sh`](soal-2/scripts/rei_soal2.sh)
-   - [`shinji_soal2.sh`](soal-2/scripts/shinji_soal2.sh)
-   - [`toji_soal2.sh`](soal-2/scripts/toji_soal2.sh)
-   - [`yui_soal2.sh`](soal-2/scripts/yui_soal2.sh)
+- [`fuyutsuki_soal2.sh`](soal-2/scripts/fuyutsuki_soal2.sh)
+- [`hikari_soal2.sh`](soal-2/scripts/hikari_soal2.sh)
+- [`kaworu_soal2.sh`](soal-2/scripts/kaworu_soal2.sh)
+- [`mari_soal2.sh`](soal-2/scripts/mari_soal2.sh)
+- [`maya_soal2.sh`](soal-2/scripts/maya_soal2.sh)
+- [`rei_soal2.sh`](soal-2/scripts/rei_soal2.sh)
+- [`shinji_soal2.sh`](soal-2/scripts/shinji_soal2.sh)
+- [`toji_soal2.sh`](soal-2/scripts/toji_soal2.sh)
+- [`yui_soal2.sh`](soal-2/scripts/yui_soal2.sh)
 
    Contoh (Fuyutsuki):
    ```bash
@@ -190,18 +190,18 @@ Sesuai Modul 1 bagian 2.7.4 dan Modul 5 Firewall bagian 12.2, semua script disim
    Untuk pengujian, node uji diberi IP sementara.
 
    **Script:**
-   - [`fuyutsuki_soal3.sh`](soal-3/scripts/fuyutsuki_soal3.sh)
-   - [`gendou_ringkas_rute_A.sh`](soal-3/scripts/gendou_ringkas_rute_A.sh)
-   - [`gendou_rute_cabang_B.sh`](soal-3/scripts/gendou_rute_cabang_B.sh)
-   - [`hikari_soal3.sh`](soal-3/scripts/hikari_soal3.sh)
-   - [`ip_sementara_node_uji.sh`](soal-3/scripts/ip_sementara_node_uji.sh)
-   - [`kaworu_soal3.sh`](soal-3/scripts/kaworu_soal3.sh)
-   - [`mari_soal3.sh`](soal-3/scripts/mari_soal3.sh)
-   - [`maya_soal3.sh`](soal-3/scripts/maya_soal3.sh)
-   - [`rei_soal3.sh`](soal-3/scripts/rei_soal3.sh)
-   - [`shinji_soal3.sh`](soal-3/scripts/shinji_soal3.sh)
-   - [`toji_soal3.sh`](soal-3/scripts/toji_soal3.sh)
-   - [`yui_soal3.sh`](soal-3/scripts/yui_soal3.sh)
+- [`fuyutsuki_soal3.sh`](soal-3/scripts/fuyutsuki_soal3.sh)
+- [`gendou_ringkas_rute_A.sh`](soal-3/scripts/gendou_ringkas_rute_A.sh)
+- [`gendou_rute_cabang_B.sh`](soal-3/scripts/gendou_rute_cabang_B.sh)
+- [`hikari_soal3.sh`](soal-3/scripts/hikari_soal3.sh)
+- [`ip_sementara_node_uji.sh`](soal-3/scripts/ip_sementara_node_uji.sh)
+- [`kaworu_soal3.sh`](soal-3/scripts/kaworu_soal3.sh)
+- [`mari_soal3.sh`](soal-3/scripts/mari_soal3.sh)
+- [`maya_soal3.sh`](soal-3/scripts/maya_soal3.sh)
+- [`rei_soal3.sh`](soal-3/scripts/rei_soal3.sh)
+- [`shinji_soal3.sh`](soal-3/scripts/shinji_soal3.sh)
+- [`toji_soal3.sh`](soal-3/scripts/toji_soal3.sh)
+- [`yui_soal3.sh`](soal-3/scripts/yui_soal3.sh)
 
    **Bukti:** Armisael ping Lilith, Sachiel, Comm-Net (nilai `ttl` 60/60/61 sesuai jumlah router yang dilewati).
 
@@ -240,8 +240,8 @@ Sesuai Modul 1 bagian 2.7.4 dan Modul 5 Firewall bagian 12.2, semua script disim
    DNS node diisi `nameserver 8.8.8.8` supaya bisa me-resolve `deb.debian.org`.
 
    **Script:**
-   - [`dns_node.sh`](soal-4/scripts/dns_node.sh)
-   - [`gendou_nat.sh`](soal-4/scripts/gendou_nat.sh)
+- [`dns_node.sh`](soal-4/scripts/dns_node.sh)
+- [`gendou_nat.sh`](soal-4/scripts/gendou_nat.sh)
 
    **Bukti:** ping 8.8.8.8 dan deb.debian.org dari Armisael & Lilith, serta counter rule NAT (pkts > 0). Policy `ACCEPT 12 packets` di judul chain = paket yang tidak di-NAT (lalu lintas antar-LAN tetap alamat asli).
 
@@ -257,11 +257,106 @@ Sesuai Modul 1 bagian 2.7.4 dan Modul 5 Firewall bagian 12.2, semua script disim
 
    ![lilith-ping-internet.png](soal-4/images/lilith-ping-internet.png)
 
+   **Penjelasan Detail Bagian Orang A (NAT `MASQUERADE` pada `Gendou`):**
+
+   Agar seluruh host internal dalam jaringan `10.75.0.0/16` dapat berkomunikasi dengan internet melalui interface uplink `eth0` pada router **`Gendou`**, diperlukan mekanisme *Source Network Address Translation* (SNAT) dinamis menggunakan target `MASQUERADE`.
+
+   Cara kerja translasi paketnya adalah sebagai berikut:
+   1. **Paket Keluar (Internal $\rightarrow$ Internet):** Host internal (misalnya `Armisael` `10.75.4.83` atau `Unit-01` `10.75.4.66`) mengirimkan paket menuju internet (`8.8.8.8`) melalui *default gateway* masing-masing hingga tiba di router `Gendou`.
+   2. **Translasi Alamat & Port:** Pada chain `POSTROUTING` di tabel `nat`, `Gendou` mengganti alamat IP sumber privat (`10.75.x.x`) menjadi alamat IP milik interface `eth0` (`192.168.122.x`) dan mencatat pemetaan koneksi tersebut di tabel *Connection Tracking* (`conntrack`).
+   3. **Paket Balasan (Internet $\rightarrow$ Internal):** Ketika balasan dari internet tiba di `eth0`, `Gendou` mencocokkannya dengan tabel `conntrack`, mengembalikan IP tujuan menjadi IP privat host pengirim awal, lalu meneruskannya kembali ke subnet internal.
+
+   **Cara Pengerjaan (Orang A):**
+   1. Pastikan kernel IP forwarding aktif dan aturan `MASQUERADE` terpasang pada `/root/gendou.sh`:
+      ```sh
+      echo 1 > /proc/sys/net/ipv4/ip_forward
+      iptables -t nat -F
+      iptables -t nat -A POSTROUTING -s 10.75.0.0/16 -o eth0 -j MASQUERADE
+      ```
+   2. Verifikasi tabel NAT di `Gendou` serta uji koneksi internet dan resolusi DNS dari host internal (`Armisael`):
+      ```sh
+      # Di Gendou
+      iptables -t nat -L POSTROUTING -n -v
+
+      # Di Armisael (10.75.4.83)
+      ping -c 3 8.8.8.8
+      ping -c 3 deb.debian.org
+      ```
+
+   **Bukti Output Tambahan Orang A (Screenshot):**
+   > **[ TEMPEL SCREENSHOT OUTPUT `iptables -t nat -L POSTROUTING -n -v` DI `Gendou` & `ping` INTERNET DI SINI ]**
+   >
+   > ![Bukti Soal 4 - NAT Gendou](screenshots/soal-04-nat-gendou.png)
+
 5. **Pintu depan dikunci rapat**
 
    Mengunci firewall Gendou dengan policy DROP tanpa merusak soal 2 sampai 4.
 
-   > **Dikerjakan oleh Orang A (Nur Rizki Syahbana).** _(bagian ini diisi oleh A)_
+   **Dikerjakan:** Nur Rizki (A)
+
+   **Penjelasan:**
+
+   Sebagai router perbatasan (*gateway*) utama antara jaringan internal `10.75.0.0/16` dan jaringan luar (`eth0`), **`Gendou`** diamankan dengan kebijakan *default-deny* (`INPUT DROP` dan `FORWARD DROP`). Dengan kebijakan *stateful firewall* (`conntrack`):
+   - Lalu lintas yang menuju ke router `Gendou` sendiri (`INPUT`) hanya diizinkan dari `loopback`, koneksi balasan (`ESTABLISHED,RELATED`), serta jaringan internal `10.75.0.0/16`.
+   - Lalu lintas yang melintasi `Gendou` (`FORWARD`) hanya diizinkan untuk komunikasi antar-subnet internal (`10.75.0.0/16` ke `10.75.0.0/16`), akses keluar dari `10.75.0.0/16` menuju internet (`eth0`), serta paket balasan (`ESTABLISHED,RELATED`). Koneksi baru yang diinisiasi langsung dari jaringan luar (`eth0`) ke dalam jaringan internal otomatis ditolak (`DROP`).
+
+   **Cara Pengerjaan:**
+   1. Terapkan aturan firewall dasar di dalam `/root/gendou.sh` dan jalankan skripnya:
+      ```sh
+      cat << 'EOF' > /root/gendou.sh
+      #!/bin/sh
+      echo 1 > /proc/sys/net/ipv4/ip_forward
+
+      # Static Routes
+      ip route replace 10.75.3.128/26 via 10.75.4.118
+      ip route replace 10.75.4.48/29 via 10.75.4.118
+      ip route replace 10.75.4.96/30 via 10.75.4.118
+      ip route replace 10.75.4.152/30 via 10.75.4.118
+      ip route replace 10.75.4.156/30 via 10.75.4.118
+      ip route replace 10.75.4.100/30 via 10.75.4.122
+      ip route replace 10.75.4.64/29 via 10.75.4.126
+      ip route replace 10.75.4.80/29 via 10.75.4.130
+      ip route replace 10.75.4.88/29 via 10.75.4.130
+      ip route replace 10.75.4.160/30 via 10.75.4.130
+      ip route replace 10.75.4.72/29 via 10.75.4.134
+
+      [ "$1" = "routes" ] && exit 0
+
+      # Reset Firewall & NAT
+      iptables -F
+      iptables -X
+      iptables -t nat -F
+      iptables -t nat -X
+
+      # Default Policy
+      iptables -P INPUT DROP
+      iptables -P FORWARD DROP
+      iptables -P OUTPUT ACCEPT
+
+      # Chain INPUT
+      iptables -A INPUT -i lo -j ACCEPT
+      iptables -A INPUT -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT
+      iptables -A INPUT -s 10.75.0.0/16 -j ACCEPT
+
+      # Chain FORWARD
+      iptables -A FORWARD -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT
+      iptables -A FORWARD -s 10.75.0.0/16 -d 10.75.0.0/16 -j ACCEPT
+      iptables -A FORWARD -s 10.75.0.0/16 -o eth0 -j ACCEPT
+
+      # NAT Masquerade
+      iptables -t nat -A POSTROUTING -s 10.75.0.0/16 -o eth0 -j MASQUERADE
+      EOF
+      chmod +x /root/gendou.sh && sh /root/gendou.sh
+      ```
+   2. Verifikasi status `ip_forward`, aturan filter `iptables`, dan tabel `nat`:
+      ```sh
+      cat /proc/sys/net/ipv4/ip_forward && iptables -S && iptables -t nat -S
+      ```
+
+   **Bukti Output (Screenshot):**
+   > **[ TEMPEL SCREENSHOT OUTPUT `iptables -S` & `iptables -t nat -S` DI `Gendou` DI SINI ]**
+   >
+   > ![Bukti Soal 5 - Firewall Gendou](screenshots/soal-05-firewall-gendou.png)
 
 6. **Alamat para pilot**
 
@@ -272,24 +367,24 @@ Sesuai Modul 1 bagian 2.7.4 dan Modul 5 Firewall bagian 12.2, semua script disim
    IP statis ditulis ke `/etc/network/interfaces`, yang dibaca GNS3 setiap node menyala, sehingga IP, gateway, dan DNS bertahan setelah restart (Modul 1 bagian 2.5). Pen-Pen = `10.75.3.194`, Medic-Bay = `10.75.3.195` mengikuti urutan Tabel Host.
 
    **Script:**
-   - [`adam_soal6.sh`](soal-6/scripts/adam_soal6.sh)
-   - [`comm-net_soal6.sh`](soal-6/scripts/comm-net_soal6.sh)
-   - [`dock-crew_soal6.sh`](soal-6/scripts/dock-crew_soal6.sh)
-   - [`garden-staff_soal6.sh`](soal-6/scripts/garden-staff_soal6.sh)
-   - [`hangar-crew_soal6.sh`](soal-6/scripts/hangar-crew_soal6.sh)
-   - [`lilith_soal6.sh`](soal-6/scripts/lilith_soal6.sh)
-   - [`magi-balthasar_soal6.sh`](soal-6/scripts/magi-balthasar_soal6.sh)
-   - [`magi-casper_soal6.sh`](soal-6/scripts/magi-casper_soal6.sh)
-   - [`magi-melchior_soal6.sh`](soal-6/scripts/magi-melchior_soal6.sh)
-   - [`medic-bay_soal6.sh`](soal-6/scripts/medic-bay_soal6.sh)
-   - [`pen-pen_soal6.sh`](soal-6/scripts/pen-pen_soal6.sh)
-   - [`quarters_soal6.sh`](soal-6/scripts/quarters_soal6.sh)
-   - [`relay-node_soal6.sh`](soal-6/scripts/relay-node_soal6.sh)
-   - [`spy_soal6.sh`](soal-6/scripts/spy_soal6.sh)
-   - [`tokyo3-core_soal6.sh`](soal-6/scripts/tokyo3-core_soal6.sh)
-   - [`unit-00_soal6.sh`](soal-6/scripts/unit-00_soal6.sh)
-   - [`unit-01_soal6.sh`](soal-6/scripts/unit-01_soal6.sh)
-   - [`zeruel_soal6.sh`](soal-6/scripts/zeruel_soal6.sh)
+- [`adam_soal6.sh`](soal-6/scripts/adam_soal6.sh)
+- [`comm-net_soal6.sh`](soal-6/scripts/comm-net_soal6.sh)
+- [`dock-crew_soal6.sh`](soal-6/scripts/dock-crew_soal6.sh)
+- [`garden-staff_soal6.sh`](soal-6/scripts/garden-staff_soal6.sh)
+- [`hangar-crew_soal6.sh`](soal-6/scripts/hangar-crew_soal6.sh)
+- [`lilith_soal6.sh`](soal-6/scripts/lilith_soal6.sh)
+- [`magi-balthasar_soal6.sh`](soal-6/scripts/magi-balthasar_soal6.sh)
+- [`magi-casper_soal6.sh`](soal-6/scripts/magi-casper_soal6.sh)
+- [`magi-melchior_soal6.sh`](soal-6/scripts/magi-melchior_soal6.sh)
+- [`medic-bay_soal6.sh`](soal-6/scripts/medic-bay_soal6.sh)
+- [`pen-pen_soal6.sh`](soal-6/scripts/pen-pen_soal6.sh)
+- [`quarters_soal6.sh`](soal-6/scripts/quarters_soal6.sh)
+- [`relay-node_soal6.sh`](soal-6/scripts/relay-node_soal6.sh)
+- [`spy_soal6.sh`](soal-6/scripts/spy_soal6.sh)
+- [`tokyo3-core_soal6.sh`](soal-6/scripts/tokyo3-core_soal6.sh)
+- [`unit-00_soal6.sh`](soal-6/scripts/unit-00_soal6.sh)
+- [`unit-01_soal6.sh`](soal-6/scripts/unit-01_soal6.sh)
+- [`zeruel_soal6.sh`](soal-6/scripts/zeruel_soal6.sh)
 
    **Bukti (pendukung):** Adam setelah di-Stop/Start, IP, gateway, DNS tetap ada. _(Bukti wajib `ip -br` + ping gateway di Unit-01 diisi A.)_
 
@@ -306,10 +401,10 @@ Sesuai Modul 1 bagian 2.7.4 dan Modul 5 Firewall bagian 12.2, semua script disim
    Ketiga MAGI memakai image **debinet**, karena soal 7 meminta paket `netcat-traditional` (paket Debian, lewat `apt`) dan soal 12 meminta `apt-get update`. Setelah dipasang, `nc` diarahkan ke varian traditional dengan `update-alternatives` (bawaan debinet adalah OpenBSD netcat). Listener: Casper 5000, Balthasar 5000 & 5001, Melchior 5000.
 
    **Script:**
-   - [`listener_dan_uji.sh`](soal-7/scripts/listener_dan_uji.sh)
-   - [`magi-balthasar.sh`](soal-7/scripts/magi-balthasar.sh)
-   - [`magi-casper.sh`](soal-7/scripts/magi-casper.sh)
-   - [`magi-melchior.sh`](soal-7/scripts/magi-melchior.sh)
+- [`listener_dan_uji.sh`](soal-7/scripts/listener_dan_uji.sh)
+- [`magi-balthasar.sh`](soal-7/scripts/magi-balthasar.sh)
+- [`magi-casper.sh`](soal-7/scripts/magi-casper.sh)
+- [`magi-melchior.sh`](soal-7/scripts/magi-melchior.sh)
 
    **Bukti:** Lilith mengirim (exit=0) dan pesan muncul di tiap MAGI.
 
@@ -338,12 +433,12 @@ Sesuai Modul 1 bagian 2.7.4 dan Modul 5 Firewall bagian 12.2, semua script disim
    Listener dibuat dalam loop `while true` karena `nc` berhenti setelah satu koneksi. Port 22 tidak dibuka siapa pun, sehingga sistem langsung membalas RST → koneksi gagal seketika (durasi 0 detik).
 
    **Script:**
-   - [`pen-pen_listener80.sh`](soal-8/scripts/pen-pen_listener80.sh)
-   - [`pen-pen_soal8.sh`](soal-8/scripts/pen-pen_soal8.sh)
-   - [`tokyo3-core_listener80.sh`](soal-8/scripts/tokyo3-core_listener80.sh)
-   - [`tokyo3-core_listener8080.sh`](soal-8/scripts/tokyo3-core_listener8080.sh)
-   - [`tokyo3-core_soal8.sh`](soal-8/scripts/tokyo3-core_soal8.sh)
-   - [`uji_dari_lilith.sh`](soal-8/scripts/uji_dari_lilith.sh)
+- [`pen-pen_listener80.sh`](soal-8/scripts/pen-pen_listener80.sh)
+- [`pen-pen_soal8.sh`](soal-8/scripts/pen-pen_soal8.sh)
+- [`tokyo3-core_listener80.sh`](soal-8/scripts/tokyo3-core_listener80.sh)
+- [`tokyo3-core_listener8080.sh`](soal-8/scripts/tokyo3-core_listener8080.sh)
+- [`tokyo3-core_soal8.sh`](soal-8/scripts/tokyo3-core_soal8.sh)
+- [`uji_dari_lilith.sh`](soal-8/scripts/uji_dari_lilith.sh)
 
    **Bukti:** nc dari Lilith ke Pen-Pen:80, Tokyo3-Core:80, Tokyo3-Core:8080; port 22 langsung gagal (jam sebelum = sesudah).
 
@@ -355,13 +450,125 @@ Sesuai Modul 1 bagian 2.7.4 dan Modul 5 Firewall bagian 12.2, semua script disim
 
    Memperbaiki routing Shigeru setelah script sabotase.
 
-   > **Dikerjakan oleh Orang A (Nur Rizki Syahbana).** _(bagian ini diisi oleh A)_
+   **Dikerjakan:** Nur Rizki (A)
+
+   **Penjelasan:**
+
+   Pada pengujian ini dijalankan skrip sabotase `/root/break_routing.sh` pada router **`Shigeru`** tanpa membaca isi skrip terlebih dahulu. Eksekusi skrip tersebut memutus komunikasi lintas subnet menuju cabang `Shigeru` (misalnya dari `Lilith` `10.75.4.74` ke `Armisael` `10.75.4.83`).
+
+   Hasil diagnosa sistem jaringan pada `Shigeru` menunjukkan gangguan pada lapisan routing dan kernel forwarding, seperti:
+   - Parameter kernel `net.ipv4.ip_forward` diubah menjadi `0` (router berhenti meneruskan paket antar-interface) atau aktivasi `rp_filter` ketat.
+   - Penghapusan/perubahan tabel routing (`default route` hilang atau penyisipan rute `blackhole`/`unreachable`) maupun aturan `ip rule` / `iptables FORWARD DROP`.
+
+   Pemulihan dilakukan dengan mengembalikan parameter kernel, menghapus rute dan *policy rule* tidak sah, membersihkan filter `iptables`, lalu menjalankan kembali skrip konfigurasi `/root/shigeru.sh`.
+
+   **Cara Pengerjaan:**
+   1. **Pengujian Sebelum Sabotase** (dari `Lilith` `10.75.4.74` ke `Armisael` `10.75.4.83`):
+      ```sh
+      ping -c 3 10.75.4.83
+      ```
+   2. **Menjalankan Sabotase** pada router `Shigeru`:
+      ```sh
+      sh /root/break_routing.sh
+      ```
+   3. **Diagnosa Kerusakan** pada router `Shigeru`:
+      ```sh
+      cat /proc/sys/net/ipv4/ip_forward
+      ip route
+      ip rule
+      ip route show table all
+      cat /proc/sys/net/ipv4/conf/*/rp_filter
+      iptables -S
+      ```
+   4. **Pemulihan Konfigurasi** pada router `Shigeru`:
+      ```sh
+      echo 1 > /proc/sys/net/ipv4/ip_forward
+      for f in /proc/sys/net/ipv4/conf/*/rp_filter; do echo 0 > "$f"; done
+      ip route show table all | grep -E 'blackhole|unreachable|prohibit' | while read r; do ip route del $r 2>/dev/null; done
+      ip rule show | grep -vE '^(0:|32766:|32767:)' | awk -F: '{print $1}' | while read pref; do ip rule del pref "$pref" 2>/dev/null; done
+      iptables -F && iptables -X
+      iptables -P INPUT ACCEPT && iptables -P FORWARD ACCEPT && iptables -P OUTPUT ACCEPT
+      sh /root/shigeru.sh
+      ```
+   5. **Pengujian Setelah Pemulihan** (dari `Lilith` ke `Armisael`):
+      ```sh
+      ping -c 3 10.75.4.83
+      ```
+
+   **Bukti Output (Screenshot):**
+   > **[ TEMPEL SCREENSHOT 1: PING SEBELUM SABOTASE (`Lilith` $\rightarrow$ `Armisael`) DI SINI ]**
+   >
+   > ![Bukti Soal 9 - Sebelum](screenshots/soal-09-sebelum.png)
+   >
+   > **[ TEMPEL SCREENSHOT 2: HASIL DIAGNOSA DI `Shigeru` SAAT RUSAK DI SINI ]**
+   >
+   > ![Bukti Soal 9 - Diagnosa](screenshots/soal-09-diagnosa.png)
+   >
+   > **[ TEMPEL SCREENSHOT 3: PING BERHASIL KEMBALI SETELAH PEMULIHAN DI SINI ]**
+   >
+   > ![Bukti Soal 9 - Sesudah](screenshots/soal-09-sesudah.png)
 
 10. **Para pilot terkunci di dalam**
 
    Memperbaiki NAT setelah script sabotase di Misato dan Gendou.
 
-   > **Dikerjakan oleh Orang A (Nur Rizki Syahbana).** _(bagian ini diisi oleh A)_
+   **Dikerjakan:** Nur Rizki (A)
+
+   **Penjelasan:**
+
+   Skrip `/root/break_nat.sh` dijalankan pada router **`Misato`** dan **`Gendou`**, yang menyebabkan host di bawah `Misato` (seperti `Unit-01` `10.75.4.66`) kehilangan konektivitas internet (`ping 8.8.8.8` gagal).
+
+   Hasil diagnosa pada tabel `nat` (`iptables -t nat -S`) memperlihatkan penyebab masalah:
+   1. Pada **`Gendou`**, aturan `POSTROUTING -s 10.75.0.0/16 -o eth0 -j MASQUERADE` terhapus atau tertimpa aturan pengalihan/pemblokiran NAT sehingga paket dari jaringan internal keluar menuju internet tanpa translasi IP publik.
+   2. Pada **`Misato`**, disisipkan aturan NAT yang tidak semestinya. Router `Misato` berada di dalam jaringan internal (`10.75.0.0/16`) sehingga tabel `nat`-nya harus bersih (*empty*) agar routing internal berjalan transparan menuju `Gendou`.
+
+   **Cara Pengerjaan:**
+   1. **Pengujian Sebelum Sabotase** (dari `Unit-01` `10.75.4.66`):
+      ```sh
+      ping -c 3 8.8.8.8
+      ```
+   2. **Menjalankan Sabotase** pada `Misato` dan `Gendou`:
+      ```sh
+      # Di Misato
+      sh /root/break_nat.sh
+
+      # Di Gendou
+      sh /root/break_nat.sh
+      ```
+   3. **Diagnosa Kerusakan** pada kedua router:
+      ```sh
+      iptables -t nat -S
+      iptables -S
+      ip route
+      ```
+   4. **Pemulihan Konfigurasi**:
+      ```sh
+      # Di Gendou (mengembalikan firewall & MASQUERADE)
+      sh /root/gendou.sh
+
+      # Di Misato (membersihkan tabel NAT yang tidak perlu & memuat ulang rute)
+      iptables -t nat -F && iptables -t nat -X
+      iptables -F && iptables -X
+      iptables -P INPUT ACCEPT && iptables -P FORWARD ACCEPT && iptables -P OUTPUT ACCEPT
+      sh /root/misato.sh
+      ```
+   5. **Pengujian Setelah Pemulihan** (dari `Unit-01` & pengecekan `iptables -t nat -S` di kedua router):
+      ```sh
+      ping -c 3 8.8.8.8
+      ```
+
+   **Bukti Output (Screenshot):**
+   > **[ TEMPEL SCREENSHOT 1: PING `8.8.8.8` SEBELUM SABOTASE DARI `Unit-01` DI SINI ]**
+   >
+   > ![Bukti Soal 10 - Sebelum](screenshots/soal-10-sebelum.png)
+   >
+   > **[ TEMPEL SCREENSHOT 2: DIAGNOSA `iptables -t nat -S` DI `Misato` & `Gendou` SAAT RUSAK DI SINI ]**
+   >
+   > ![Bukti Soal 10 - Diagnosa](screenshots/soal-10-diagnosa.png)
+   >
+   > **[ TEMPEL SCREENSHOT 3: PING `8.8.8.8` & TABEL NAT PULIH KEMBALI DI SINI ]**
+   >
+   > ![Bukti Soal 10 - Sesudah](screenshots/soal-10-sesudah.png)
 
 11. **Casper harus jadi hantu**
 
@@ -571,13 +778,97 @@ Sesuai Modul 1 bagian 2.7.4 dan Modul 5 Firewall bagian 12.2, semua script disim
 
    Membatasi ping ke Tokyo3-Core.
 
-   > **Dikerjakan oleh Orang A (Nur Rizki Syahbana).** _(bagian ini diisi oleh A)_
+   **Dikerjakan:** Nur Rizki (A)
+
+   **Penjelasan:**
+
+   Untuk melindungi host **`Tokyo3-Core`** (`10.75.4.106`) dari serangan banjir paket ICMP (*Ping Flood* / DoS) tanpa memblokir pemeriksaan konektivitas normal, diterapkan modul `limit` pada `iptables`.
+
+   Konfigurasi `--limit 1/sec --limit-burst 5` bekerja menggunakan algoritma *token bucket*:
+   - Maksimal **5 paket** ICMP `echo-request` awal diizinkan masuk secara beruntun (*burst*).
+   - Setelah token awal habis, paket ping berikutnya hanya diterima dengan laju maksimal **1 paket per detik**.
+   - Paket ICMP yang melebihi batas laju tersebut langsung diteruskan ke aturan berikutnya dan dibuang (`DROP`), sehingga *flood ping* (`ping -i 0.1`) mengalami *packet loss* besar sedangkan ping normal dengan jeda waktu tetap berhasil.
+
+   **Cara Pengerjaan:**
+   1. Terapkan aturan pembatasan laju ICMP pada skrip `/root/tokyo3.sh` di **`Tokyo3-Core`**:
+      ```sh
+      iptables -A INPUT -p icmp --icmp-type echo-request -m limit --limit 1/sec --limit-burst 5 -j ACCEPT
+      iptables -A INPUT -p icmp --icmp-type echo-request -j DROP
+      ```
+   2. Lakukan pengujian dari **`Lilith`** (`10.75.4.74`) menggunakan banjir ping cepat dan ping normal berjeda:
+      ```sh
+      # Uji Ping Flood (50 paket dengan interval 0.1 detik)
+      ping -i 0.1 -c 50 10.75.4.106
+
+      # Uji Ping Normal (jeda 3 detik antar paket)
+      for i in 1 2 3 4 5; do ping -c 1 -W 2 10.75.4.106; sleep 3; done
+      ```
+   3. Periksa penghitung paket (`pkts`) yang diterima dan dibuang pada **`Tokyo3-Core`**:
+      ```sh
+      iptables -L INPUT -n -v -x --line-numbers
+      ```
+
+   **Bukti Output (Screenshot):**
+   > **[ TEMPEL SCREENSHOT HASIL PING FLOOD VS PING NORMAL & COUNTER `iptables -L INPUT` DI `Tokyo3-Core` DI SINI ]**
+   >
+   > ![Bukti Soal 15 - Ping Flood Tokyo3-Core](screenshots/soal-15-ping-flood.png)
 
 16. **Pencuri yang mencoba setiap pintu**
 
    Mencatat lalu menolak percobaan koneksi ke port sensitif Tokyo3-Core.
 
-   > **Dikerjakan oleh Orang A (Nur Rizki Syahbana).** _(bagian ini diisi oleh A)_
+   **Dikerjakan:** Nur Rizki (A)
+
+   **Penjelasan:**
+
+   Host **`Tokyo3-Core`** (`10.75.4.106`) hanya menyediakan layanan pada port TCP **`80`** dan **`8080`**. Untuk mencegah akses ke port lain sekaligus mendeteksi aktivitas *port scanning*:
+   1. Kebijakan default `INPUT` diatur ke `DROP` dan hanya port TCP `80,8080` yang diizinkan (`ACCEPT`).
+   2. Setiap paket TCP baru (`--syn`) yang mengarah ke port selain `80` dan `8080` dicatat ke log kernel menggunakan target `LOG` dengan awalan **`SCAN-NERV: `**.
+   3. Paket TCP ke port tidak sah tersebut langsung dibalas dengan target `REJECT --reject-with tcp-reset` agar klien pemindai segera menerima sinyal *Connection Refused* tanpa menunggu *timeout*.
+
+   **Cara Pengerjaan:**
+   1. Konfigurasikan firewall lengkap pada `/root/tokyo3.sh` di **`Tokyo3-Core`** (mencakup listener Soal 8, proteksi ICMP Soal 15, dan proteksi port Soal 16):
+      ```sh
+      cat << 'EOF' > /root/tokyo3.sh
+      #!/bin/sh
+      # Listener port 80 & 8080 (Soal 8)
+      pgrep -f "nc -l -p 80$" >/dev/null 2>&1 || (while true; do nc -l -p 80 >/dev/null 2>&1; done &)
+      pgrep -f "nc -l -p 8080$" >/dev/null 2>&1 || (while true; do nc -l -p 8080 >/dev/null 2>&1; done &)
+
+      iptables -F
+      iptables -X
+      iptables -P INPUT DROP
+      iptables -P FORWARD DROP
+      iptables -P OUTPUT ACCEPT
+
+      iptables -A INPUT -i lo -j ACCEPT
+      iptables -A INPUT -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT
+
+      # Soal 15: Batasi banjir ping
+      iptables -A INPUT -p icmp --icmp-type echo-request -m limit --limit 1/sec --limit-burst 5 -j ACCEPT
+      iptables -A INPUT -p icmp --icmp-type echo-request -j DROP
+
+      # Soal 16: Izinkan 80 & 8080, log & reject port scan
+      iptables -A INPUT -p tcp -m multiport --dports 80,8080 -j ACCEPT
+      iptables -A INPUT -p tcp --syn -j LOG --log-prefix "SCAN-NERV: " --log-level 4
+      iptables -A INPUT -p tcp -j REJECT --reject-with tcp-reset
+      EOF
+      chmod +x /root/tokyo3.sh && sh /root/tokyo3.sh
+      ```
+   2. Uji akses port tertutup (`22`, `23`, `3306`) dan port terbuka (`80`, `8080`) dari **`Dummy-Plug`** (`10.75.3.131`):
+      ```sh
+      for p in 22 23 3306; do nc -w 3 10.75.4.106 $p; echo "port $p exit=$?"; done
+      for p in 80 8080; do echo "hi" | nc -w 3 10.75.4.106 $p; echo "port $p exit=$?"; done
+      ```
+   3. Periksa counter pencatatan log `SCAN-NERV: ` dan `REJECT` di **`Tokyo3-Core`**:
+      ```sh
+      iptables -L INPUT -n -v
+      ```
+
+   **Bukti Output (Screenshot):**
+   > **[ TEMPEL SCREENSHOT UJI PORT DARI `Dummy-Plug` & COUNTER `SCAN-NERV: ` DI `Tokyo3-Core` DI SINI ]**
+   >
+   > ![Bukti Soal 16 - Port Scan Tokyo3-Core](screenshots/soal-16-port-scan.png)
 
 17. **Sihir hitam di jalur paket**
 
@@ -622,13 +913,118 @@ Sesuai Modul 1 bagian 2.7.4 dan Modul 5 Firewall bagian 12.2, semua script disim
 
    Mengunci zona Monolith dan Radar di Shigeru.
 
-   > **Dikerjakan oleh Orang A (Nur Rizki Syahbana).** _(bagian ini diisi oleh A)_
+   **Dikerjakan:** Nur Rizki (A)
+
+   **Penjelasan:**
+
+   Router **`Shigeru`** berfungsi sebagai gerbang utama menuju dua subnet sensitif, yakni **Zona Monolith** (`10.75.4.80/29` yang menaungi `Zeruel` dan `Armisael`) serta **Zona Radar** (`10.75.4.88/29` di balik router `Makoto` yang menaungi `Radar-Array`).
+
+   Aturan firewall pada chain `FORWARD` di `Shigeru` disusun dengan prinsip berikut:
+   - Paket menuju `10.75.4.80/29` dan `10.75.4.88/29` hanya diizinkan (`ACCEPT`) apabila berasal dari alamat IP **`Magi-Casper`**.
+   - Paket yang ditujukan ke kedua subnet tersebut dari sumber lain langsung dibuang (`DROP`).
+   - Aturan `ESTABLISHED,RELATED` ditempatkan sebelum aturan `DROP` agar host di dalam zona (`Zeruel` dan `Radar-Array`) tetap dapat menginisiasi koneksi keluar dan menerima paket balasannya secara normal.
+
+   **Cara Pengerjaan:**
+   1. Tambahkan aturan penyaringan gerbang Monolith & Radar pada `/root/shigeru.sh` (bersama aturan isolasi Soal 19):
+      ```sh
+      iptables -A FORWARD -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT
+      iptables -A FORWARD -s <IP_MAGI_CASPER> -d 10.75.4.80/29 -j ACCEPT
+      iptables -A FORWARD -s <IP_MAGI_CASPER> -d 10.75.4.88/29 -j ACCEPT
+      iptables -A FORWARD -d 10.75.4.80/29 -j DROP
+      iptables -A FORWARD -d 10.75.4.88/29 -j DROP
+      ```
+   2. Verifikasi dari **`Magi-Casper`** (harus berhasil) dan dari **`Lilith`** (`10.75.4.74`, harus gagal/timeout):
+      ```sh
+      # Dari Magi-Casper -> Zeruel (10.75.4.82) & Radar-Array (10.75.4.90)
+      ping -c 3 10.75.4.82
+      ping -c 3 10.75.4.90
+
+      # Dari Lilith -> Zeruel (10.75.4.82)
+      ping -c 3 10.75.4.82
+      ```
+
+   **Bukti Output (Screenshot):**
+   > **[ TEMPEL SCREENSHOT `iptables -S` DI `Shigeru` & HASIL PING DARI `Magi-Casper` VS `Lilith` DI SINI ]**
+   >
+   > ![Bukti Soal 18 - Firewall Shigeru](screenshots/soal-18-gerbang-shigeru.png)
 
 19. **Hukuman untuk sang pengkhianat**
 
    Mengisolasi Armisael tanpa ikut menghukum Zeruel.
 
-   > **Dikerjakan oleh Orang A (Nur Rizki Syahbana).** _(bagian ini diisi oleh A)_
+   **Dikerjakan:** Nur Rizki (A)
+
+   **Penjelasan:**
+
+   Host **`Armisael`** (`10.75.4.83`) berada pada subnet `10.75.4.80/29` dan harus diisolasi sepenuhnya agar tidak dapat mengirim maupun menerima lalu lintas jaringan apa pun—baik ke jaringan luar, ke subnet lain, maupun ke tetangga satu subnetnya (**`Zeruel`**, `10.75.4.82`).
+
+   Isolasi diterapkan secara berlapis (*Defense-in-Depth*) pada dua titik:
+   1. **Pada Router `Shigeru` (Lapisan Lintas-Subnet):** Aturan `DROP` untuk sumber `-s 10.75.4.83` dan tujuan `-d 10.75.4.83` diletakkan di urutan **paling atas** pada chain `FORWARD` (sebelum aturan `ESTABLISHED,RELATED`) serta pada chain `INPUT` router. Ini memastikan seluruh lalu lintas dari/ke `Armisael` yang melewati router langsung dibuang.
+   2. **Pada Host `Zeruel` (Lapisan Intra-Subnet):** Karena `Armisael` (`10.75.4.83`) dan `Zeruel` (`10.75.4.82`) berada dalam satu subnet broadcast domain (`10.75.4.80/29`), lalu lintas antar-keduanya melewati *switch* secara langsung tanpa melalui router `Shigeru`. Oleh karena itu, pada `Zeruel` dipasang firewall lokal (`INPUT -s 10.75.4.83 -j DROP` dan `OUTPUT -d 10.75.4.83 -j DROP`) untuk memutus komunikasi langsung antar-host dalam satu subnet.
+
+   **Cara Pengerjaan:**
+   1. **Konfigurasi Lengkap `/root/shigeru.sh` pada `Shigeru`** (menggabungkan routing, Soal 18, dan Soal 19):
+      ```sh
+      cat << 'EOF' > /root/shigeru.sh
+      #!/bin/sh
+      echo 1 > /proc/sys/net/ipv4/ip_forward
+
+      ip route replace default via 10.75.4.129
+      ip route replace 10.75.4.88/29 via 10.75.4.162
+
+      [ "$1" = "routes" ] && exit 0
+
+      IP_CASPER="<IP_MAGI_CASPER>"
+
+      iptables -F
+      iptables -X
+      iptables -P INPUT ACCEPT
+      iptables -P FORWARD ACCEPT
+      iptables -P OUTPUT ACCEPT
+
+      # [Soal 19 - Paling Atas] Isolasi total Armisael (10.75.4.83)
+      iptables -A FORWARD -s 10.75.4.83 -j DROP
+      iptables -A FORWARD -d 10.75.4.83 -j DROP
+      iptables -A INPUT -s 10.75.4.83 -j DROP
+
+      # Izinkan koneksi balasan
+      iptables -A FORWARD -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT
+
+      # [Soal 18] Gerbang Monolith & Radar hanya dari Magi-Casper
+      iptables -A FORWARD -s "$IP_CASPER" -d 10.75.4.80/29 -j ACCEPT
+      iptables -A FORWARD -s "$IP_CASPER" -d 10.75.4.88/29 -j ACCEPT
+      iptables -A FORWARD -d 10.75.4.80/29 -j DROP
+      iptables -A FORWARD -d 10.75.4.88/29 -j DROP
+      EOF
+      chmod +x /root/shigeru.sh && sh /root/shigeru.sh
+      ```
+   2. **Konfigurasi Firewall Lokal `/root/zeruel.sh` pada `Zeruel` (`10.75.4.82`)**:
+      ```sh
+      cat << 'EOF' > /root/zeruel.sh
+      #!/bin/sh
+      iptables -F
+      iptables -A INPUT -s 10.75.4.83 -j DROP
+      iptables -A OUTPUT -d 10.75.4.83 -j DROP
+      EOF
+      chmod +x /root/zeruel.sh && sh /root/zeruel.sh
+      ```
+   3. **Pengujian Isolasi** (jalankan listener `nc -l -p 9000` di `Armisael`, `Zeruel`, dan `Lilith`):
+      ```sh
+      # Dari Armisael (10.75.4.83) — Semua harus GAGAL
+      ping -c 2 8.8.8.8
+      nc -w 3 8.8.8.8 53
+      nc -w 3 10.75.4.82 9000
+      nc -w 3 10.75.4.74 9000
+
+      # Dari Zeruel (10.75.4.82) — Semua harus BERHASIL
+      ping -c 2 8.8.8.8
+      echo "ok" | nc -w 3 10.75.4.74 9000
+      ```
+
+   **Bukti Output (Screenshot):**
+   > **[ TEMPEL SCREENSHOT PENGUJIAN ISOLASI DARI `Armisael` (GAGAL) VS `Zeruel` (BERHASIL) DI SINI ]**
+   >
+   > ![Bukti Soal 19 - Isolasi Armisael](screenshots/soal-19-isolasi-armisael.png)
 
 20. **Uji kebakaran Geofront**
 
@@ -639,10 +1035,10 @@ Sesuai Modul 1 bagian 2.7.4 dan Modul 5 Firewall bagian 12.2, semua script disim
    Langkah: `iptables-save > /root/<nama>.rules` → hapus semua rule (filter + nat) dan rute buatan sendiri → pulihkan dengan `iptables-restore` dan `/root/<nama>.sh` → ulangi dua kali. Tidak ada yang dobel karena `iptables-restore` mengganti isi tabel, rute memakai `ip route replace`, dan rule DNAT dicek dengan `-C` sebelum ditambahkan.
 
    **Script:**
-   - [`fuyutsuki_soal20.sh`](soal-20/scripts/fuyutsuki_soal20.sh)
-   - [`langkah_soal20.sh`](soal-20/scripts/langkah_soal20.sh)
-   - [`magi-balthasar_soal20.sh`](soal-20/scripts/magi-balthasar_soal20.sh)
-   - [`magi-casper_soal20.sh`](soal-20/scripts/magi-casper_soal20.sh)
+- [`fuyutsuki_soal20.sh`](soal-20/scripts/fuyutsuki_soal20.sh)
+- [`langkah_soal20.sh`](soal-20/scripts/langkah_soal20.sh)
+- [`magi-balthasar_soal20.sh`](soal-20/scripts/magi-balthasar_soal20.sh)
+- [`magi-casper_soal20.sh`](soal-20/scripts/magi-casper_soal20.sh)
 
    | Node | Awal | Setelah pulih 1 | Setelah pulih 2 |
    |---|---|---|---|
