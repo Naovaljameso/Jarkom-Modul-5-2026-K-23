@@ -286,7 +286,9 @@ Sesuai Modul 1 bagian 2.7.4 dan Modul 5 Firewall bagian 12.2, semua script disim
    **Bukti Output Tambahan Orang A (Screenshot):**
    > **[ TEMPEL SCREENSHOT OUTPUT `iptables -t nat -L POSTROUTING -n -v` DI `Gendou` & `ping` INTERNET DI SINI ]**
    >
-   > ![Bukti Soal 4 - NAT Gendou](screenshots/soal-04-nat-gendou.png)
+   > ![Bukti Soal 4 - NAT Gendou](<img width="418" height="187" alt="image" src="https://github.com/user-attachments/assets/78d5c287-8253-4716-acb1-e327e539e9ee" />
+)<img width="492" height="44" alt="image" src="https://github.com/user-attachments/assets/cf75d443-6d17-4620-ab8b-abcafb06eb9c" />
+
 
 5. **Pintu depan dikunci rapat**
 
@@ -356,7 +358,8 @@ Sesuai Modul 1 bagian 2.7.4 dan Modul 5 Firewall bagian 12.2, semua script disim
    **Bukti Output (Screenshot):**
    > **[ TEMPEL SCREENSHOT OUTPUT `iptables -S` & `iptables -t nat -S` DI `Gendou` DI SINI ]**
    >
-   > ![Bukti Soal 5 - Firewall Gendou](screenshots/soal-05-firewall-gendou.png)
+   > ![Bukti Soal 5 - Firewall Gendou](<img width="506" height="173" alt="image" src="https://github.com/user-attachments/assets/4ea197a3-286c-49c0-babe-1a9436c5bbf7" />
+)
 
 6. **Alamat para pilot**
 
@@ -498,15 +501,19 @@ Sesuai Modul 1 bagian 2.7.4 dan Modul 5 Firewall bagian 12.2, semua script disim
    **Bukti Output (Screenshot):**
    > **[ TEMPEL SCREENSHOT 1: PING SEBELUM SABOTASE (`Lilith` $\rightarrow$ `Armisael`) DI SINI ]**
    >
-   > ![Bukti Soal 9 - Sebelum](screenshots/soal-09-sebelum.png)
+   > ![Bukti Soal 9 - Sebelum](<img width="382" height="111" alt="image" src="https://github.com/user-attachments/assets/3e52223e-4d5f-4304-9ded-e812acb66051" />
+)
    >
    > **[ TEMPEL SCREENSHOT 2: HASIL DIAGNOSA DI `Shigeru` SAAT RUSAK DI SINI ]**
    >
-   > ![Bukti Soal 9 - Diagnosa](screenshots/soal-09-diagnosa.png)
+   > ![Bukti Soal 9 - Diagnosa](<img width="509" height="317" alt="image" src="https://github.com/user-attachments/assets/fee6be29-a98e-4628-b55b-6cba134d5595" />
+)<img width="529" height="340" alt="image" src="https://github.com/user-attachments/assets/107913db-8a2f-4ac1-8bc1-84c11c1b43f8" />
+
    >
    > **[ TEMPEL SCREENSHOT 3: PING BERHASIL KEMBALI SETELAH PEMULIHAN DI SINI ]**
    >
-   > ![Bukti Soal 9 - Sesudah](screenshots/soal-09-sesudah.png)
+   > ![Bukti Soal 9 - Sesudah](<img width="391" height="101" alt="image" src="https://github.com/user-attachments/assets/826e5fed-ad20-4ef6-90e2-19cfb1ebf282" />
+)
 
 10. **Para pilot terkunci di dalam**
 
@@ -560,15 +567,20 @@ Sesuai Modul 1 bagian 2.7.4 dan Modul 5 Firewall bagian 12.2, semua script disim
    **Bukti Output (Screenshot):**
    > **[ TEMPEL SCREENSHOT 1: PING `8.8.8.8` SEBELUM SABOTASE DARI `Unit-01` DI SINI ]**
    >
-   > ![Bukti Soal 10 - Sebelum](screenshots/soal-10-sebelum.png)
+   > ![Bukti Soal 10 - Sebelum](<img width="398" height="98" alt="image" src="https://github.com/user-attachments/assets/eaac2fd0-c1c3-44f1-bb96-55285d0d34aa" />
+)
    >
    > **[ TEMPEL SCREENSHOT 2: DIAGNOSA `iptables -t nat -S` DI `Misato` & `Gendou` SAAT RUSAK DI SINI ]**
    >
-   > ![Bukti Soal 10 - Diagnosa](screenshots/soal-10-diagnosa.png)
+   > ![Bukti Soal 10 - Diagnosa](<img width="405" height="141" alt="image" src="https://github.com/user-attachments/assets/8ed1d005-4fda-4b96-863d-504eaeac5ea3" />
+)<img width="533" height="425" alt="image" src="https://github.com/user-attachments/assets/67004b91-1a61-42aa-a891-d2c0178512d9" />
+
    >
    > **[ TEMPEL SCREENSHOT 3: PING `8.8.8.8` & TABEL NAT PULIH KEMBALI DI SINI ]**
    >
-   > ![Bukti Soal 10 - Sesudah](screenshots/soal-10-sesudah.png)
+   > ![Bukti Soal 10 - Sesudah](<img width="373" height="97" alt="image" src="https://github.com/user-attachments/assets/ccf8ce5d-c42a-4961-8f32-7e8f3337f184" />
+)<img width="165" height="53" alt="image" src="https://github.com/user-attachments/assets/b334feac-a8ed-4c19-9395-aa184c808c92" />
+
 
 11. **Casper harus jadi hantu**
 
@@ -811,7 +823,9 @@ Sesuai Modul 1 bagian 2.7.4 dan Modul 5 Firewall bagian 12.2, semua script disim
    **Bukti Output (Screenshot):**
    > **[ TEMPEL SCREENSHOT HASIL PING FLOOD VS PING NORMAL & COUNTER `iptables -L INPUT` DI `Tokyo3-Core` DI SINI ]**
    >
-   > ![Bukti Soal 15 - Ping Flood Tokyo3-Core](screenshots/soal-15-ping-flood.png)
+   > ![Bukti Soal 15 - Ping Flood Tokyo3-Core](<img width="362" height="302" alt="image" src="https://github.com/user-attachments/assets/e2b8ed7e-5683-4e60-a6de-25835ea859b2" />
+)<img width="479" height="45" alt="image" src="https://github.com/user-attachments/assets/c7e14e56-05ad-4619-bd20-c06b1731c4bd" />
+
 
 16. **Pencuri yang mencoba setiap pintu**
 
@@ -868,7 +882,9 @@ Sesuai Modul 1 bagian 2.7.4 dan Modul 5 Firewall bagian 12.2, semua script disim
    **Bukti Output (Screenshot):**
    > **[ TEMPEL SCREENSHOT UJI PORT DARI `Dummy-Plug` & COUNTER `SCAN-NERV: ` DI `Tokyo3-Core` DI SINI ]**
    >
-   > ![Bukti Soal 16 - Port Scan Tokyo3-Core](screenshots/soal-16-port-scan.png)
+   > ![Bukti Soal 16 - Port Scan Tokyo3-Core]<img width="493" height="44" alt="image" src="https://github.com/user-attachments/assets/b5c1e6d3-a4fd-4e66-89d8-d89852243138" />
+(<img width="512" height="98" alt="image" src="https://github.com/user-attachments/assets/4d36a71f-99fb-4fbb-8f10-394ccfc81709" />
+)
 
 17. **Sihir hitam di jalur paket**
 
@@ -946,7 +962,10 @@ Sesuai Modul 1 bagian 2.7.4 dan Modul 5 Firewall bagian 12.2, semua script disim
    **Bukti Output (Screenshot):**
    > **[ TEMPEL SCREENSHOT `iptables -S` DI `Shigeru` & HASIL PING DARI `Magi-Casper` VS `Lilith` DI SINI ]**
    >
-   > ![Bukti Soal 18 - Firewall Shigeru](screenshots/soal-18-gerbang-shigeru.png)
+   > ![Bukti Soal 18 - Firewall Shigeru](<img width="406" height="184" alt="image" src="https://github.com/user-attachments/assets/3acca1da-effb-41b3-8751-d7736a6a3379" />
+)<img width="485" height="35" alt="image" src="https://github.com/user-attachments/assets/83121944-f5b9-4255-8210-8c1aab599bdb" />
+<img width="413" height="98" alt="image" src="https://github.com/user-attachments/assets/2179471c-4005-451a-9d74-c568ba57ed04" />
+
 
 19. **Hukuman untuk sang pengkhianat**
 
@@ -1024,7 +1043,8 @@ Sesuai Modul 1 bagian 2.7.4 dan Modul 5 Firewall bagian 12.2, semua script disim
    **Bukti Output (Screenshot):**
    > **[ TEMPEL SCREENSHOT PENGUJIAN ISOLASI DARI `Armisael` (GAGAL) VS `Zeruel` (BERHASIL) DI SINI ]**
    >
-   > ![Bukti Soal 19 - Isolasi Armisael](screenshots/soal-19-isolasi-armisael.png)
+   > ![Bukti Soal 19 - Isolasi Armisael](<img width="410" height="96" alt="image" src="https://github.com/user-attachments/assets/04d22e4e-12a9-4018-a27a-9320e7d32f64" />
+)
 
 20. **Uji kebakaran Geofront**
 
