@@ -5,6 +5,161 @@
 | Naoval James Osamah | 5027251092 |
 | Nur Rizki Syahbana | 5027251095 |
 
+## Revisi Soal 9 dan 10
+
+Soal 9 dan 10 dikerjakan ulang karena pengerjaan sebelumnya belum menemukan penyebab sabotase yang sebenarnya. Penyebab sekarang dicari dengan **memotret kondisi router sebelum dan sesudah script sabotase dijalankan**, lalu membandingkannya dengan `diff`. Perbaikan hanya membatalkan hal yang benar-benar dirusak, lalu dibuktikan dengan `diff` yang kosong (kondisi sama persis dengan sebelum dirusak).
+
+| Soal | Penyebab yang ditemukan | Router |
+|---|---|---|
+| 9 | `ip_forward=0`, default route dibelokkan ke Makoto, `blackhole` Switch-Dogma, policy routing `iif eth1` ke tabel 100 (`unreachable`) | Shigeru |
+| 10 | SNAT palsu Cage ke `172.31.99.1`, dan `RETURN` untuk Cage di atas MASQUERADE | Misato, Gendou |
+
+### Soal 9. Jalur belakang diutak-atik
+
+**Dikerjakan:** Naoval (B)
+
+Script `break_routing.sh` dijalankan di Shigeru tanpa membaca isinya. Penyebab dicari dengan **memotret kondisi Shigeru sebelum dan sesudah dirusak** (IP, semua tabel rute, `ip rule`, iptables, `ip_forward`, `rp_filter`), lalu membandingkannya dengan `diff`. Semua yang berubah adalah penyebab kerusakan.
+
+**Sebelum dirusak: Lilith bisa ping Armisael**
+
+![lilith-ping-armisael-sebelum.png](soal-9/images/lilith-ping-armisael-sebelum.png)
+
+**Sabotase dijalankan di Shigeru**
+
+![shigeru-jalankan-break-routing.png](soal-9/images/shigeru-jalankan-break-routing.png)
+
+**Gejala: Lilith tidak mendapat jawaban dari Armisael**
+
+![lilith-ping-armisael-rusak.png](soal-9/images/lilith-ping-armisael-rusak.png)
+
+**Gejala: Armisael masih bisa ping gateway-nya sendiri**
+
+![armisael-ping-gateway-rusak.png](soal-9/images/armisael-ping-gateway-rusak.png)
+
+**Perbandingan kondisi Shigeru sebelum dan sesudah dirusak**
+
+![shigeru-diff-sebelum-sesudah.png](soal-9/images/shigeru-diff-sebelum-sesudah.png)
+
+Ditemukan **4 penyebab**:
+
+| No | Perubahan (dari `diff`) | Artinya | Akibat |
+|---|---|---|---|
+| 1 | `ip_forward=1` menjadi `ip_forward=0` | Shigeru berhenti meneruskan paket antar-interface | Ping Lilith yang masuk dari eth0 tidak diteruskan ke Armisael di eth1 |
+| 2 | `default via 10.75.4.129 dev eth0` menjadi `default via 10.75.4.162 dev eth2` | Jalan keluar dibelokkan dari Gendou ke Makoto | Balasan Armisael ke luar zona dikirim ke arah yang salah |
+| 3 | `blackhole 10.75.4.72/29` | Paket ke Switch-Dogma (subnet Lilith) dibuang diam-diam | Balasan ke Lilith dibuang |
+| 4 | `unreachable default table 100` + `90: from all iif eth1 lookup 100` | Policy routing: semua paket yang masuk dari eth1 (Switch-Monolith) memakai tabel 100 yang isinya hanya "tidak bisa dijangkau" | Paket dari Armisael ke luar zona ditolak |
+
+`ip` (alamat interface), iptables, dan `rp_filter` **tidak berubah**, jadi tidak ikut diubah saat perbaikan.
+
+**Kenapa Armisael masih bisa ping gateway:** paket ke `10.75.4.81` ditujukan ke Shigeru sendiri. Tabel `local` (prioritas 0) dicek sebelum rule sabotase (prioritas 90), jadi paket langsung diterima tanpa melewati tabel 100. `ip_forward=0` juga tidak berpengaruh karena paket tidak diteruskan. Ping dari Lilith harus **diteruskan**, sehingga terkena keempat penyebab. Karena kerusakannya berlapis, memperbaiki satu penyebab saja belum cukup.
+
+```bash
+#!/bin/sh
+# Soal 9: perbaikan sabotase break_routing.sh di Shigeru
+echo 1 > /proc/sys/net/ipv4/ip_forward                    # 1. nyalakan lagi IP forwarding
+ip route replace default via 10.75.4.129 dev eth0         # 2. default kembali ke Gendou
+ip route del blackhole 10.75.4.72/29 2>/dev/null          # 3. hapus blackhole Switch-Dogma
+ip rule del iif eth1 lookup 100 priority 90 2>/dev/null   # 4a. hapus policy routing dari eth1
+ip route flush table 100 2>/dev/null                      # 4b. kosongkan tabel 100
+```
+
+Setiap baris membatalkan satu penyebab. Setelah perbaikan, kondisi Shigeru dipotret lagi dan dibandingkan dengan kondisi sebelum dirusak: hasilnya kosong, artinya **sama persis** dengan sebelum sabotase.
+
+**Setelah perbaikan: tidak ada perbedaan dengan kondisi sebelum dirusak**
+
+![shigeru-perbaikan-diff-kosong.png](soal-9/images/shigeru-perbaikan-diff-kosong.png)
+
+**Bukti soal: Lilith bisa ping Armisael kembali**
+
+![lilith-ping-armisael-setelah.png](soal-9/images/lilith-ping-armisael-setelah.png)
+
+**Script:**
+- [`break_routing.sh`](soal-9/scripts/break_routing.sh)
+- [`potret_shigeru.sh`](soal-9/scripts/potret_shigeru.sh)
+- [`shigeru_perbaikan_soal9.sh`](soal-9/scripts/shigeru_perbaikan_soal9.sh)
+- [`uji_soal9.sh`](soal-9/scripts/uji_soal9.sh)
+
+### Soal 10. Para pilot terkunci di dalam
+
+**Dikerjakan:** Naoval (B)
+
+Script `break_nat.sh` dijalankan di Misato dan di Gendou. Karena script hanya menyentuh NAT, yang dipotret dan dibandingkan adalah rule tabel `nat` (baris `-A` dari `iptables-save -t nat`) di kedua router.
+
+**Sebelum dirusak: Unit-01 bisa ping 8.8.8.8**
+
+![unit01-ping-8888-sebelum.png](soal-10/images/unit01-ping-8888-sebelum.png)
+
+**Sabotase dijalankan di Misato**
+
+![misato-jalankan-break-nat.png](soal-10/images/misato-jalankan-break-nat.png)
+
+**Sabotase dijalankan di Gendou**
+
+![gendou-jalankan-break-nat.png](soal-10/images/gendou-jalankan-break-nat.png)
+
+**Gejala: Unit-01 gagal ke 8.8.8.8, tetapi ke Lilith normal**
+
+![unit01-ping-8888-dan-lilith-rusak.png](soal-10/images/unit01-ping-8888-dan-lilith-rusak.png)
+
+**Gejala: Spy di Intel tetap bisa ping 8.8.8.8**
+
+![spy-ping-8888-rusak.png](soal-10/images/spy-ping-8888-rusak.png)
+
+**Penyebab 1 di Misato**
+
+![misato-diff-nat.png](soal-10/images/misato-diff-nat.png)
+
+**Penyebab 2 di Gendou**
+
+![gendou-diff-nat.png](soal-10/images/gendou-diff-nat.png)
+
+Ditemukan **2 penyebab**:
+
+| No | Router | Rule baru | Artinya |
+|---|---|---|---|
+| 1 | Misato | `-A POSTROUTING -s 10.75.4.64/29 ! -d 10.75.0.0/16 -o eth0 -j SNAT --to-source 172.31.99.1` | Paket dari Cage ke luar jaringan diganti sumbernya menjadi 172.31.99.1. Di Gendou paket ini tidak cocok dengan MASQUERADE maupun izin FORWARD soal 5 (keduanya `-s 10.75.0.0/16`), jadi tidak bisa keluar dengan benar |
+| 2 | Gendou | `-A POSTROUTING -s 10.75.4.64/29 -o eth0 -j RETURN` di **atas** MASQUERADE | Paket dari Cage dilompatkan dari MASQUERADE dan keluar ke NAT1 dengan IP privat, sehingga balasan dari internet tidak bisa kembali |
+
+Kedua penyebab harus diperbaiki. Kalau hanya satu, Cage tetap tidak bisa ke internet.
+
+**Kenapa Cage terdampak tapi Intel tidak:** kedua rule hanya untuk sumber `10.75.4.64/29` (Switch-Cage: Unit-01, Unit-02, Unit-00). Spy ada di Switch-Intel (`10.75.4.100/30`) yang lewat Kaji, bukan Misato, sehingga tetap diterjemahkan MASQUERADE Gendou seperti biasa.
+
+**Kenapa Cage ke Lilith tetap normal:** rule Misato punya pengecualian `! -d 10.75.0.0/16` (tujuan internal tidak diubah), dan rule Gendou hanya berlaku untuk paket yang keluar lewat eth0 (ke NAT1). Paket ke Lilith tidak memenuhi keduanya.
+
+**Router tempat alamat sumber diterjemahkan:** **Gendou**, dengan rule `-A POSTROUTING -s 10.75.0.0/16 -o eth0 -j MASQUERADE` yang mengganti alamat sumber menjadi IP eth0 Gendou dari NAT1. Misato tidak boleh menerjemahkan alamat; sebelum sabotase, tabel `nat` Misato kosong.
+
+```bash
+#!/bin/sh
+# Soal 10: hapus SNAT palsu dari Cage di Misato
+iptables -t nat -D POSTROUTING -s 10.75.4.64/29 ! -d 10.75.0.0/16 -o eth0 -j SNAT --to-source 172.31.99.1 2>/dev/null
+```
+
+```bash
+#!/bin/sh
+# Soal 10: hapus RETURN yang melompati MASQUERADE untuk Cage di Gendou
+iptables -t nat -D POSTROUTING -s 10.75.4.64/29 -o eth0 -j RETURN 2>/dev/null
+```
+
+**Setelah perbaikan di Misato: rule NAT sama dengan sebelum dirusak**
+
+![misato-perbaikan-diff-kosong.png](soal-10/images/misato-perbaikan-diff-kosong.png)
+
+**Setelah perbaikan di Gendou: rule NAT sama dengan sebelum dirusak**
+
+![gendou-perbaikan-diff-kosong.png](soal-10/images/gendou-perbaikan-diff-kosong.png)
+
+**Bukti soal: Unit-01 bisa ping 8.8.8.8 kembali**
+
+![unit01-ping-8888-setelah.png](soal-10/images/unit01-ping-8888-setelah.png)
+
+**Script:**
+- [`break_nat.sh`](soal-10/scripts/break_nat.sh)
+- [`gendou_perbaikan_soal10.sh`](soal-10/scripts/gendou_perbaikan_soal10.sh)
+- [`misato_perbaikan_soal10.sh`](soal-10/scripts/misato_perbaikan_soal10.sh)
+- [`potret_nat.sh`](soal-10/scripts/potret_nat.sh)
+- [`uji_soal10.sh`](soal-10/scripts/uji_soal10.sh)
+
+
 ## Topologi
 
 ![Topologi soal](images/topologi-soal.png)
@@ -447,6 +602,8 @@ Sesuai Modul 1 bagian 2.7.4 dan Modul 5 Firewall bagian 12.2, semua script disim
 
 9. **Jalur belakang diutak-atik**
 
+   > **Revisi:** pengerjaan soal 9 yang benar ada di bagian [Revisi Soal 9 dan 10](#revisi-soal-9-dan-10) di atas.
+
    Memperbaiki routing Shigeru setelah script sabotase.
 
    **Dikerjakan:** Nur Rizki (A)
@@ -510,6 +667,8 @@ Sesuai Modul 1 bagian 2.7.4 dan Modul 5 Firewall bagian 12.2, semua script disim
      <img width="391" height="101" alt="Bukti Soal 9 - Sesudah" src="https://github.com/user-attachments/assets/826e5fed-ad20-4ef6-90e2-19cfb1ebf282" />
 
 10. **Para pilot terkunci di dalam**
+
+   > **Revisi:** pengerjaan soal 10 yang benar ada di bagian [Revisi Soal 9 dan 10](#revisi-soal-9-dan-10) di atas.
 
    Memperbaiki NAT setelah script sabotase di Misato dan Gendou.
 
